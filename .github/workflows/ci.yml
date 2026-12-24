@@ -42,7 +42,7 @@ jobs:
           python3 tools/healthcheck.py http://localhost:8080/health --retries 10 --delay 2
           curl -fsS http://localhost:8080/version
       - name: Scan image with Trivy
-        uses: aquasecurity/trivy-action@0.36.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: pyapp:ci
           severity: CRITICAL
