@@ -1,0 +1,9 @@
+# Needs Linux or WSL:
+#   pip install ansible docker
+#   ansible-galaxy collection install community.docker
+#   cd ansible && ansible-playbook playbook.yml
+# Run it twice. The second run should report changed=0 (idempotence).
+- name: Deploy pyapp with Docker
+  hosts: local
+  roles:
+    - app

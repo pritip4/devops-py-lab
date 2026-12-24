@@ -1,0 +1,5 @@
+app_dir: "{{ ansible_env.HOME }}/pyapp-lab"
+app_image: "pyapp:1.0"
+app_port: 8083
+app_version: "1.0.0"
+app_greeting: "Hello from Ansible"

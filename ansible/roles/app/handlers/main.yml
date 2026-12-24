@@ -1,0 +1,5 @@
+- name: Restart app container
+  community.docker.docker_container:
+    name: pyapp-ansible
+    state: started
+    restart: true

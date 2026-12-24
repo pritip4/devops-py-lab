@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ .Release.Name }}-pyapp
+data:
+  APP_VERSION: {{ .Values.config.appVersion | quote }}
+  GREETING: {{ .Values.config.greeting | quote }}

@@ -1,0 +1,22 @@
+- name: Create the application directory
+  ansible.builtin.file:
+    path: "{{ app_dir }}"
+    state: directory
+    mode: "0755"
+
+- name: Render the environment file
+  ansible.builtin.template:
+    src: app.env.j2
+    dest: "{{ app_dir }}/app.env"
+    mode: "0644"
+  notify: Restart app container
+
+- name: Run the app container
+  community.docker.docker_container:
+    name: pyapp-ansible
+    image: "{{ app_image }}"
+    state: started
+    restart_policy: unless-stopped
+    env_file: "{{ app_dir }}/app.env"
+    published_ports:
+      - "{{ app_port }}:8080"

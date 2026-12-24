@@ -1,0 +1,24 @@
+# Week 5: replace YOUR-USER with your GitHub name, push the repo, then:
+#   kubectl create namespace argocd
+#   kubectl apply -n argocd -f https://raw.githubusercontent.com/argoproj/argo-cd/stable/manifests/install.yaml
+#   kubectl apply -f argocd/application.yaml
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: pyapp
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/YOUR-USER/devops-py-lab.git
+    targetRevision: main
+    path: helm/pyapp
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: pyapp
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
